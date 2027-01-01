@@ -4,20 +4,18 @@ Proyecto de estación meteorológica basada en ESP32.
 
 ## Publicación web
 
-La web se publica mediante GitHub Actions y GitHub Pages. El flujo de publicación espera un archivo llamado:
+La publicación se realiza automáticamente con GitHub Actions y GitHub Pages. El flujo intenta habilitar GitHub Pages y publica el contenido del archivo:
 
 `jarvis-weather-station-vista-previa.zip`
 
-Debe subirse a la raíz del repositorio. El flujo extrae el ZIP, comprueba que exista `index.html` y publica los archivos estáticos. No necesita instalar Node.js ni Vite para servir la web.
+El ZIP debe estar en la raíz del repositorio. El flujo lo extrae, verifica que encuentre `index.html` y publica los archivos del sitio como contenido estático.
 
-Una vez desplegado, el sitio estará disponible en:
-
-https://lolo-gltm.github.io/jarvis-weather-station/
+Dirección prevista: https://lolo-gltm.github.io/jarvis-weather-station/
 
 ## Actualizar la web
 
-Para publicar una nueva versión, reemplazá el ZIP de la raíz por el nuevo paquete con el mismo nombre. El siguiente commit ejecutará nuevamente la publicación.
+Reemplazá el ZIP de la raíz por una nueva versión con el mismo nombre y guardá el cambio. GitHub Actions volverá a publicar la página.
 
-## Importante sobre el hardware
+## Estado del hardware
 
-La página puede abrirse aunque el ESP32 todavía no esté conectado. Las mediciones físicas solo estarán disponibles cuando se configure y conecte la placa y sus sensores. No se deben interpretar datos de demostración o de servicios externos como lecturas reales de la estación.
+La web puede abrirse antes de conectar el ESP32. Las mediciones físicas solo estarán disponibles después de configurar y conectar la placa y sus sensores. Los valores de servicios meteorológicos externos deben distinguirse de las lecturas de los sensores locales.
