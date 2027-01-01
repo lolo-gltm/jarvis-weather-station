@@ -4,7 +4,7 @@ Proyecto de estación meteorológica basada en ESP32.
 
 ## Publicación web
 
-La publicación se realiza automáticamente con GitHub Actions y GitHub Pages. El flujo intenta habilitar GitHub Pages y publica el contenido del archivo:
+La publicación se realiza automáticamente con GitHub Actions y GitHub Pages. El origen de Pages debe estar configurado como GitHub Actions en Settings → Pages. El flujo intenta habilitar GitHub Pages y publica el contenido del archivo:
 
 `jarvis-weather-station-vista-previa.zip`
 
