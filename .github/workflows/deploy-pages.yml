@@ -3,6 +3,8 @@ name: Publicar JARVIS Weather Station
 on:
   push:
     branches: ["main"]
+    paths:
+      - "jarvis-weather-station-vista-previa.zip"
   workflow_dispatch:
 
 permissions:
