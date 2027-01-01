@@ -3,8 +3,6 @@ name: Publicar JARVIS Weather Station
 on:
   push:
     branches: ["main"]
-    paths:
-      - "jarvis-weather-station-vista-previa.zip"
   workflow_dispatch:
 
 permissions:
@@ -26,8 +24,10 @@ jobs:
       - name: Descargar el repositorio
         uses: actions/checkout@v4
 
-      - name: Configurar GitHub Pages
+      - name: Configurar y habilitar GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
 
       - name: Preparar archivos del sitio
         run: |
