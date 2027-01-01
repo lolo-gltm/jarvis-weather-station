@@ -1,0 +1,52 @@
+name: Publicar JARVIS Weather Station
+
+on:
+  push:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "github-pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el repositorio
+        uses: actions/checkout@v4
+
+      - name: Configurar GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Preparar archivos del sitio
+        run: |
+          ARCHIVE="jarvis-weather-station-vista-previa.zip"
+          test -f "$ARCHIVE" || { echo "No se encontró $ARCHIVE en la raíz del repositorio."; exit 1; }
+          rm -rf site unpacked
+          mkdir -p site unpacked
+          unzip -q "$ARCHIVE" -d unpacked
+          if [ -d "unpacked/jarvis-weather-station" ]; then
+            cp -a unpacked/jarvis-weather-station/. site/
+          else
+            cp -a unpacked/. site/
+          fi
+          touch site/.nojekyll
+          test -f site/index.html || { echo "No se encontró index.html en el paquete."; exit 1; }
+
+      - name: Subir archivos de GitHub Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Publicar sitio
+        id: deployment
+        uses: actions/deploy-pages@v4
